@@ -1,0 +1,7 @@
+FROM ubuntu:24.04
+LABEL org.opencontainers.image.authors="Kamila Gorb" org.opencontainers.image.version="1.0"
+RUN apt-get update && apt-get install -y --no-install-recommends nginx && rm -rf /var/lib/apt/lists/*
+COPY index.html /var/www/html/index.html
+EXPOSE 80
+CMD ["nginx", "-g", "daemon off;"]
+
